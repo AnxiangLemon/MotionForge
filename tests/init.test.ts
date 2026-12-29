@@ -6,19 +6,21 @@ import {
   mkdtempSync,
   readFileSync,
   readdirSync,
+  rmSync,
   symlinkSync,
   writeFileSync,
 } from 'node:fs';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
-import { test } from 'node:test';
+import { test, type TestContext } from 'node:test';
 import { initProduct } from '../src/init';
 import { productSchema } from '../src/plan';
 
 const scratch = resolve('.work/init-test');
 mkdirSync(scratch, { recursive: true });
 
-function fixture() {
+function fixture(t: TestContext) {
   const root = mkdtempSync(join(scratch, 'project-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
   const source = join(root, '素材');
   mkdirSync(source);
   return { root, source };
@@ -41,8 +43,8 @@ function media(path: string) {
   );
 }
 
-test('按自然顺序导入一级目录，保留源文件，配置不含文件名或原路径', () => {
-  const { root, source } = fixture();
+test('按自然顺序导入一级目录，保留源文件，配置不含文件名或原路径', (t) => {
+  const { root, source } = fixture(t);
   const image = join(source, '私密10.PNG'),
     video = join(source, '私密2.mp4');
   media(image);
@@ -67,8 +69,8 @@ test('按自然顺序导入一级目录，保留源文件，配置不含文件�
   }
 });
 
-test('指定单文件只取该文件，重做会分开存放', () => {
-  const { root, source } = fixture();
+test('指定单文件只取该文件，重做会分开存放', (t) => {
+  const { root, source } = fixture(t);
   const file = join(source, 'input.jpg');
   media(file);
   writeFileSync(join(source, 'broken.png'), 'broken');
@@ -81,8 +83,8 @@ test('指定单文件只取该文件，重做会分开存放', () => {
   }
 });
 
-test('四个镜头可混用 WebP、GIF、MOV 和 JPEG', () => {
-  const { root, source } = fixture();
+test('四个镜头可混用 WebP、GIF、MOV 和 JPEG', (t) => {
+  const { root, source } = fixture(t);
   const files = ['01.webp', '02.gif', '03.mov', '04.jpeg'];
   for (const file of files) media(join(source, file));
   const config = initProduct(source, 'A'.repeat(24), root);
@@ -97,8 +99,8 @@ test('四个镜头可混用 WebP、GIF、MOV 和 JPEG', () => {
   );
 });
 
-test('坏媒体、可执行文件、外部路径和过多镜头不会创建项目', () => {
-  const { root, source } = fixture();
+test('坏媒体、可执行文件、外部路径和过多镜头不会创建项目', (t) => {
+  const { root, source } = fixture(t);
   const exe = join(source, 'demo.exe');
   writeFileSync(exe, 'disabled');
   const create = (file: string) => initProduct(file, '样例', root);
@@ -115,8 +117,8 @@ test('坏媒体、可执行文件、外部路径和过多镜头不会创建项�
   equal(existsSync(join(root, 'products')), false);
 });
 
-test('在读取媒体或写入项目目录前拒绝目录联接', () => {
-  const { root, source } = fixture();
+test('在读取媒体或写入项目目录前拒绝目录联接', (t) => {
+  const { root, source } = fixture(t);
   media(join(source, 'ok.png'));
   const link = join(root, 'products');
   symlinkSync(source, link, 'junction');

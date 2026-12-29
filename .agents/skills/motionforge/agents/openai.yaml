@@ -1,0 +1,4 @@
+interface:
+  display_name: "MotionForge 产品宣传"
+  short_description: "从产品截图和录屏生成本地横竖宣传片、循环动图、封面和文案"
+  default_prompt: "用 $motionforge 为这个软件制作一套中文宣传素材，突出最重要的功能，只生成本地文件。"

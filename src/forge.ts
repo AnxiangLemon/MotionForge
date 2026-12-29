@@ -84,7 +84,7 @@ export async function forge(input: string, opts: RenderOptions = {}) {
   const release = join(dir, 'release'),
     edit = join(dir, 'edit');
   for (const path of [review, edit, work, release]) mkdirSync(path, { recursive: true });
-  console.log('任务目录 ' + dir);
+  console.error('任务目录 ' + dir);
   const data: ReviewData = {
     name: p.name,
     version: p.version,
@@ -168,7 +168,7 @@ export async function forge(input: string, opts: RenderOptions = {}) {
     renameSync(stage, file);
     records.push({ ...desc, key, bytes, sha256, reused, checked });
     persist();
-    console.log((reused ? '复用 ' : '通过 ') + desc.path);
+    console.error((reused ? '复用 ' : '通过 ') + desc.path);
     return file;
   };
   const render = async (film: Film, path: string, media: string) => {
@@ -340,7 +340,7 @@ export async function forge(input: string, opts: RenderOptions = {}) {
     persist();
     await renderer?.close().catch(() => undefined);
   }
-  console.log(data.status + ' · ' + records.length + ' 个文件\n' + join(review, 'index.html'));
+  console.error(data.status + ' · ' + records.length + ' 个文件\n' + join(review, 'index.html'));
   for (const issue of data.issues) console.error(issue);
   return { dir, status: data.status, files: records };
 }

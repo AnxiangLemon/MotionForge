@@ -63,3 +63,11 @@ examples/
 *.tsbuildinfo
 *.secret.*
 *.private.*
+secret.*
+secrets.*
+private.*
+local.*
+credentials.*
+.secret*
+*.credentials.*
+*.secrets.*

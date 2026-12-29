@@ -2,8 +2,16 @@
   "name": "motionforge-local",
   "version": "1.0.0",
   "private": true,
+  "description": "从本地截图和录屏生成横竖宣传片、动图、封面、字幕和文案",
+  "engines": {
+    "node": ">=22"
+  },
   "type": "module",
   "scripts": {
+    "start": "tsx src/cli.ts make",
+    "demo": "tsx src/cli.ts demo",
+    "doctor": "node scripts/doctor.mjs",
+    "check:repo": "node scripts/check-repo.mjs",
     "forge": "tsx src/cli.ts",
     "check": "tsc --noEmit",
     "verify": "tsx scripts/verify.ts",

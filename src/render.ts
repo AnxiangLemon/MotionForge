@@ -6,7 +6,7 @@ import type { Film } from './plan';
 
 export async function openRenderer(media: string, work: string) {
   const browserExecutable = process.env.MOTIONFORGE_BROWSER ?? null;
-  await ensureBrowser({ browserExecutable });
+  await ensureBrowser({ browserExecutable, logLevel: 'error' });
   const serveUrl = await bundle({
     entryPoint: resolve('templates/film.tsx'),
     outDir: resolve(work, 'bundle'),
@@ -39,7 +39,7 @@ export async function openRenderer(media: string, work: string) {
             const n = Math.floor(progress * 10);
             if (n > last) {
               last = n;
-              console.log(inputProps.layout + ' ' + n * 10 + '%');
+              console.error(inputProps.layout + ' ' + n * 10 + '%');
             }
           },
         });

@@ -11,5 +11,5 @@
     "esModuleInterop": true,
     "resolveJsonModule": true
   },
-  "include": ["src", "templates", "adapters", "tests", "scripts"]
+  "include": ["src", "templates", "tests", "scripts"]
 }
